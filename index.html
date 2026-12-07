@@ -32,6 +32,7 @@ h1{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:400;letter-spacing:.04em;margi
 .reset{display:none;margin-top:30px;padding:9px 16px;border:1px solid #fff;background:#000;color:#fff;font:inherit;cursor:pointer}
 .reset:hover{background:#fff;color:#000}
 
+.sound-toggle{position:fixed;z-index:5;top:18px;right:20px;padding:9px 13px;border:1px solid #fff;background:#000;color:#fff;font:12px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}.sound-toggle:hover,.sound-toggle:focus-visible{background:#fff;color:#000;outline:none}
 .sky-scene{position:fixed;z-index:2;top:0;left:0;right:0;height:170px;pointer-events:none;overflow:hidden;color:#fff}
 .sun{position:absolute;top:18px;left:5%;width:100px;height:100px}
 .moon{position:absolute;top:25px;right:7%;width:55px;height:55px}
@@ -51,6 +52,7 @@ h1{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:400;letter-spacing:.04em;margi
 </style>
 </head>
 <body>
+<button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">♫ Sound Off</button>
 <div class="sky-scene" aria-hidden="true">
 <svg class="sun" viewBox="0 0 64 64" fill="none" stroke="white" stroke-width="2">
 <circle cx="32" cy="32" r="12"/>
@@ -113,6 +115,38 @@ h1{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:400;letter-spacing:.04em;margi
 <svg class="fish three" viewBox="0 0 60 34"><path d="M5 17 Q18 1 39 10 Q46 12 50 17 Q46 22 39 24 Q18 33 5 17Z"/><path d="M5 17 L0 7 L0 27Z"/><circle cx="40" cy="15" r="1.5" fill="white" stroke="none"/></svg>
 </div>
 <script>
+const soundToggle=document.getElementById('soundToggle');
+let audioContext=null, oceanNodes=[], oceanPlaying=false;
+function startOcean(){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  audioContext=audioContext||new AudioCtx();
+  audioContext.resume();
+  const length=audioContext.sampleRate*8;
+  const buffer=audioContext.createBuffer(1,length,audioContext.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++) data[i]=(Math.random()*2-1);
+  const noise=audioContext.createBufferSource(); noise.buffer=buffer; noise.loop=true;
+  const low=audioContext.createBiquadFilter(); low.type='lowpass'; low.frequency.value=420; low.Q.value=.7;
+  const high=audioContext.createBiquadFilter(); high.type='lowpass'; high.frequency.value=1800;
+  const swell=audioContext.createGain(); swell.gain.value=.035;
+  const hiss=audioContext.createGain(); hiss.gain.value=.012;
+  const lfo=audioContext.createOscillator(); lfo.frequency.value=.085;
+  const depth=audioContext.createGain(); depth.gain.value=.022;
+  lfo.connect(depth); depth.connect(swell.gain);
+  noise.connect(low); low.connect(swell); swell.connect(audioContext.destination);
+  noise.connect(high); high.connect(hiss); hiss.connect(audioContext.destination);
+  noise.start(); lfo.start();
+  oceanNodes=[noise,lfo,low,high,swell,hiss,depth];
+  oceanPlaying=true;
+  soundToggle.textContent='♫ Sound On'; soundToggle.setAttribute('aria-pressed','true');
+}
+function stopOcean(){
+  oceanNodes.forEach(node=>{try{if(node.stop)node.stop();}catch(e){}});
+  oceanNodes=[]; oceanPlaying=false;
+  soundToggle.textContent='♫ Sound Off'; soundToggle.setAttribute('aria-pressed','false');
+}
+soundToggle.addEventListener('click',()=>{if(oceanPlaying)stopOcean();else startOcean();});
 const choices=document.querySelectorAll('.door-choice');
 const reset=document.getElementById('reset');
 choices.forEach(choice=>{
