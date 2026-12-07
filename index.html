@@ -32,7 +32,7 @@ h1{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:400;letter-spacing:.04em;margi
 .reset{display:none;margin-top:30px;padding:9px 16px;border:1px solid #fff;background:#000;color:#fff;font:inherit;cursor:pointer}
 .reset:hover{background:#fff;color:#000}
 
-.sound-toggle{position:fixed;z-index:5;top:18px;right:20px;padding:9px 13px;border:1px solid #fff;background:#000;color:#fff;font:12px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}.sound-toggle:hover,.sound-toggle:focus-visible{background:#fff;color:#000;outline:none}
+.sound-toggle{position:fixed;z-index:5;top:18px;right:20px;width:44px;height:44px;padding:0;border:1px solid #fff;border-radius:50%;background:#000;color:#fff;font:22px Arial,sans-serif;cursor:pointer}.sound-toggle:hover,.sound-toggle:focus-visible{background:#fff;color:#000;outline:none}
 .sky-scene{position:fixed;z-index:2;top:0;left:0;right:0;height:170px;pointer-events:none;overflow:hidden;color:#fff}
 .sun{position:absolute;top:18px;left:5%;width:100px;height:100px}
 .moon{position:absolute;top:25px;right:7%;width:55px;height:55px}
@@ -52,7 +52,7 @@ h1{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:400;letter-spacing:.04em;margi
 </style>
 </head>
 <body>
-<button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">♫ Sound Off</button>
+<button class="sound-toggle" id="soundToggle" type="button" aria-label="Turn sound on" aria-pressed="false">♫</button>
 <div class="sky-scene" aria-hidden="true">
 <svg class="sun" viewBox="0 0 64 64" fill="none" stroke="white" stroke-width="2">
 <circle cx="32" cy="32" r="12"/>
@@ -160,7 +160,7 @@ function startOcean(){
   oceanNodes=[noise,lfo,low,high,swell,hiss,depth];
   oceanPlaying=true;
   chirp();
-  soundToggle.textContent='♫ Sound On'; soundToggle.setAttribute('aria-pressed','true'); soundToggle.disabled=true;
+  soundToggle.textContent='♫'; soundToggle.setAttribute('aria-label','Turn sound off'); soundToggle.setAttribute('aria-pressed','true');
 }
 function stopOcean(){
   oceanNodes.forEach(node=>{try{if(node.stop)node.stop();}catch(e){}});
@@ -168,10 +168,10 @@ function stopOcean(){
   if(birdTimer)clearTimeout(birdTimer);
   birdNodes=[]; birdTimer=null;
   oceanNodes=[]; oceanPlaying=false;
-  soundToggle.textContent='♫ Play Sounds'; soundToggle.setAttribute('aria-pressed','false'); soundToggle.disabled=false;
+  soundToggle.textContent='♫'; soundToggle.setAttribute('aria-label','Turn sound on'); soundToggle.setAttribute('aria-pressed','false');
 }
-soundToggle.textContent='♫ Play Sounds';
-soundToggle.addEventListener('click',()=>{if(!oceanPlaying)startOcean();});
+soundToggle.textContent='♫';
+soundToggle.addEventListener('click',()=>{if(oceanPlaying)stopOcean();else startOcean();});
 const choices=document.querySelectorAll('.door-choice');
 const reset=document.getElementById('reset');
 choices.forEach(choice=>{
