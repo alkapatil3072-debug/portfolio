@@ -31,6 +31,12 @@ h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:400;letter-spacing:-.09em;margin
 .door-choice:focus-visible{outline:2px dashed white;outline-offset:9px}
 .reset{display:none;margin-top:32px;padding:10px 18px;border:1px solid white;background:black;color:white;font:inherit;cursor:pointer}
 .reset:hover{background:white;color:black}
+.sky-scene{position:fixed;z-index:2;top:0;left:0;right:0;height:170px;pointer-events:none;overflow:hidden;color:#fff}
+.sun{position:absolute;top:28px;left:6%;width:58px;height:58px}
+.moon{position:absolute;top:25px;right:7%;width:55px;height:55px}
+.birds{position:absolute;top:74px;left:50%;width:min(340px,48vw);height:74px;transform:translateX(-50%);animation:birds-drift 8s ease-in-out infinite}
+@keyframes birds-drift{0%,100%{translate:-50% 0}50%{translate:calc(-50% + 13px) -7px}}
+@media(max-width:600px){.sky-scene{height:140px}.sun{top:20px;left:4%;width:40px;height:40px}.moon{top:19px;right:5%;width:39px;height:39px}.birds{top:62px;width:52vw;height:55px}}
 .sea-scene{position:fixed;z-index:0;left:0;right:0;bottom:0;height:90px;pointer-events:none;overflow:hidden}
 .waterline{position:absolute;left:-2%;right:-2%;bottom:12px;width:104%;height:48px}
 .fish{position:absolute;width:46px;height:26px;bottom:27px;left:-80px;fill:#000;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;animation:swim-jump 7s linear infinite}
@@ -42,6 +48,22 @@ h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:400;letter-spacing:-.09em;margin
 </style>
 </head>
 <body>
+<div class="sky-scene" aria-hidden="true">
+<svg class="sun" viewBox="0 0 64 64" fill="none" stroke="white" stroke-width="2">
+<circle cx="32" cy="32" r="12"/>
+<path d="M32 2V12 M32 52V62 M2 32H12 M52 32H62 M10.8 10.8L18 18 M46 46L53.2 53.2 M53.2 10.8L46 18 M18 46L10.8 53.2"/>
+</svg>
+<svg class="moon" viewBox="0 0 64 64" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M43 8C28 12 21 29 28 43C33 54 46 58 56 51C50 62 35 66 22 59C7 51 2 33 10 18C17 5 32 1 43 8Z"/>
+</svg>
+<svg class="birds" viewBox="0 0 340 74" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 31Q31 16 44 31Q57 16 70 31"/>
+<path d="M91 17Q101 7 111 17Q121 7 131 17"/>
+<path d="M151 43Q164 27 177 43Q190 27 203 43"/>
+<path d="M225 22Q235 11 245 22Q255 11 265 22"/>
+<path d="M286 43Q295 34 304 43Q313 34 322 43"/>
+</svg>
+</div>
 <main>
 <div class="eyebrow">A little test of curiosity</div>
 <h1>Welcome.</h1>
