@@ -160,7 +160,7 @@ function startOcean(){
   oceanNodes=[noise,lfo,low,high,swell,hiss,depth];
   oceanPlaying=true;
   chirp();
-  soundToggle.textContent='♫ Sound On'; soundToggle.setAttribute('aria-pressed','true');
+  soundToggle.textContent='♫ Sound On'; soundToggle.setAttribute('aria-pressed','true'); soundToggle.disabled=true;
 }
 function stopOcean(){
   oceanNodes.forEach(node=>{try{if(node.stop)node.stop();}catch(e){}});
@@ -168,9 +168,10 @@ function stopOcean(){
   if(birdTimer)clearTimeout(birdTimer);
   birdNodes=[]; birdTimer=null;
   oceanNodes=[]; oceanPlaying=false;
-  soundToggle.textContent='♫ Sound Off'; soundToggle.setAttribute('aria-pressed','false');
+  soundToggle.textContent='♫ Play Sounds'; soundToggle.setAttribute('aria-pressed','false'); soundToggle.disabled=false;
 }
-soundToggle.addEventListener('click',()=>{if(oceanPlaying)stopOcean();else startOcean();});
+soundToggle.textContent='♫ Play Sounds';
+soundToggle.addEventListener('click',()=>{if(!oceanPlaying)startOcean();});
 const choices=document.querySelectorAll('.door-choice');
 const reset=document.getElementById('reset');
 choices.forEach(choice=>{
