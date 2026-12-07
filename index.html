@@ -66,9 +66,9 @@
 <button class="door-choice" data-door="left" aria-label="Open the first door">
 <div class="door-frame"><div class="doorway"><div class="door-reveal"><strong>“It's the last door.”</strong><span>Nice try! Should you really trust it? ✦</span></div></div><div class="door"><span class="knob"></span></div></div>
 </button>
-<button class="door-choice" data-door="middle" aria-label="Open the middle door">
-<div class="door-frame"><div class="doorway"><div class="door-reveal"><strong>You got it, Buddy!</strong><span>Welcome in. You found the right door. ✦</span></div></div><div class="door"><span class="knob"></span></div></div>
-</button>
+<div class="door-choice" data-door="middle" role="button" tabindex="0" aria-label="Open the middle door">
+<div class="door-frame"><div class="doorway"><div class="door-reveal"><strong>You got it, Buddy!</strong><span>Welcome in. You found the right door. ✦</span><a class="go-link" href="https://paragp961-ui.github.io/portfolio/index.html">Let's go</a></div></div><div class="door"><span class="knob"></span></div></div>
+</div>
 <button class="door-choice" data-door="right" aria-label="Open the last door">
 <div class="door-frame"><div class="doorway"><div class="door-reveal"><strong>You got fooled again.</strong><span>Honestly, it was the middle door all along. ✦</span></div></div><div class="door"><span class="knob"></span></div></div>
 </button>
@@ -89,7 +89,7 @@
 <script>
 const choices=document.querySelectorAll('.door-choice');
 const reset=document.getElementById('reset');
-choices.forEach(choice=>choice.addEventListener('click',()=>{
+choices.forEach(choice=>{\nchoice.addEventListener('click',()=>{
  choices.forEach(item=>{item.classList.remove('open');item.disabled=false});
  choice.classList.add('open');
  reset.style.display='inline-block';
