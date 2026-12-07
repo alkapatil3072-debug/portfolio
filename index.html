@@ -89,14 +89,21 @@
 <script>
 const choices=document.querySelectorAll('.door-choice');
 const reset=document.getElementById('reset');
-choices.forEach(choice=>{\nchoice.addEventListener('click',()=>{
- choices.forEach(item=>{item.classList.remove('open');item.disabled=false});
- choice.classList.add('open');
- reset.style.display='inline-block';
-}));
+choices.forEach(choice=>{
+  choice.addEventListener('click',()=>{
+    choices.forEach(item=>{item.classList.remove('open');if('disabled' in item)item.disabled=false;});
+    choice.classList.add('open');
+    reset.style.display='inline-block';
+  });
+  if(choice.dataset.door==='middle'){
+    choice.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();choice.click();}
+    });
+  }
+});
 reset.addEventListener('click',()=>{
- choices.forEach(item=>{item.classList.remove('open');item.disabled=false});
- reset.style.display='none';
+  choices.forEach(item=>{item.classList.remove('open');if('disabled' in item)item.disabled=false;});
+  reset.style.display='none';
 });
 </script>
 </body>
