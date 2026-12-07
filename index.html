@@ -39,6 +39,7 @@ h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:400;letter-spacing:-.09em;margin
 @media(max-width:600px){.sky-scene{height:140px}.sun{top:20px;left:4%;width:40px;height:40px}.moon{top:19px;right:5%;width:39px;height:39px}.birds{top:62px;left:-220px;width:210px;height:55px;animation-name:birds-fly-mobile}}
 @keyframes birds-fly-mobile{0%{transform:translateX(0) translateY(3px)}50%{transform:translateX(65vw) translateY(-6px)}100%{transform:translateX(calc(100vw + 230px)) translateY(2px)}}
 .sea-scene{position:fixed;z-index:0;left:0;right:0;bottom:0;height:90px;pointer-events:none;overflow:hidden}
+.boat{position:absolute;left:5%;bottom:35px;width:112px;height:52px;fill:#000;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .waterline{position:absolute;left:-2%;right:-2%;bottom:12px;width:104%;height:48px}
 .fish{position:absolute;width:46px;height:26px;bottom:27px;left:-80px;fill:#000;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;animation:swim-jump 7s linear infinite}
 .fish.two{width:34px;height:20px;bottom:22px;animation-duration:9s;animation-delay:-3.5s}
@@ -100,6 +101,11 @@ h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:400;letter-spacing:-.09em;margin
 <button class="reset" id="reset" type="button">Close doors ↺</button>
 </main>
 <div class="sea-scene" aria-hidden="true">
+<svg class="boat" viewBox="0 0 120 58">
+<path d="M8 30L108 30L94 48Q88 55 78 55H35Q24 55 18 47Z"/>
+<path d="M56 5V29 M58 7L89 27H58Z M53 12L31 27H53Z"/>
+<path d="M8 30Q18 26 28 30T48 30T68 30T88 30T108 30" fill="none"/>
+</svg>
 <svg class="waterline" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 25 Q35 8 70 25 T140 25 T210 25 T280 25 T350 25 T420 25 T490 25 T560 25 T630 25 T700 25 T770 25 T840 25 T910 25 T980 25 T1050 25 T1120 25 T1200 25" fill="none" stroke="white" stroke-width="2"/></svg>
 <svg class="fish" viewBox="0 0 60 34"><path d="M5 17 Q18 1 39 10 Q46 12 50 17 Q46 22 39 24 Q18 33 5 17Z"/><path d="M5 17 L0 7 L0 27Z"/><circle cx="40" cy="15" r="1.5" fill="white" stroke="none"/><path d="M21 9 Q27 17 21 25" fill="none"/></svg>
 <svg class="fish two" viewBox="0 0 60 34"><path d="M5 17 Q18 1 39 10 Q46 12 50 17 Q46 22 39 24 Q18 33 5 17Z"/><path d="M5 17 L0 7 L0 27Z"/><circle cx="40" cy="15" r="1.5" fill="white" stroke="none"/></svg>
