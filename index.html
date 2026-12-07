@@ -27,8 +27,10 @@
     .door-choice:focus-visible { outline:3px solid var(--gold); outline-offset:8px; border-radius:12px; }
     .door-choice.open .door { transform:rotateY(-75deg); filter:brightness(1.25); }
     .door-choice.open .door-light { opacity:1; }
+    .door-label, .door-hint { opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .35s, transform .35s, visibility .35s; }
     .door-label { display:block; font-size:clamp(.9rem,1.8vw,1.05rem); font-weight:750; color:#fff0d1; line-height:1.4; }
     .door-hint { display:block; color:#aeb6cb; font-size:.82rem; margin-top:5px; }
+    .door-choice.open .door-label, .door-choice.open .door-hint { opacity:1; visibility:visible; transform:translateY(0); }
     .message { min-height:84px; margin:34px auto 0; padding:18px 26px; max-width:650px; border:1px solid #ffffff20; border-radius:18px; background:#ffffff09; color:var(--cream); font-size:clamp(1.1rem,2.5vw,1.5rem); box-shadow:0 12px 40px #0002; opacity:0; transform:translateY(8px); transition:opacity .35s, transform .35s; }
     .message.show { opacity:1; transform:translateY(0); }
     .message strong { color:var(--gold); }
