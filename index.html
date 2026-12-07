@@ -27,10 +27,10 @@
     .door-choice:focus-visible { outline:3px solid var(--gold); outline-offset:8px; border-radius:12px; }
     .door-choice.open .door { transform:rotateY(-75deg); filter:brightness(1.25); }
     .door-choice.open .door-light { opacity:1; }
-    .door-label, .door-hint { opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .35s, transform .35s, visibility .35s; }
-    .door-label { display:block; font-size:clamp(.9rem,1.8vw,1.05rem); font-weight:750; color:#fff0d1; line-height:1.4; }
-    .door-hint { display:block; color:#aeb6cb; font-size:.82rem; margin-top:5px; }
-    .door-choice.open .door-label, .door-choice.open .door-hint { opacity:1; visibility:visible; transform:translateY(0); }
+    .door-copy { position:absolute; z-index:3; top:37%; left:8%; right:8%; text-align:center; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .35s, transform .35s, visibility .35s; text-shadow:0 2px 5px #241307; pointer-events:none; }
+    .door-label { display:block; font-size:clamp(.82rem,1.5vw,1rem); font-weight:800; color:#fff0d1; line-height:1.3; }
+    .door-hint { display:block; color:#fff0d1; font-size:clamp(.68rem,1.1vw,.8rem); margin-top:7px; }
+    .door-choice.open .door-copy { opacity:1; visibility:visible; transform:translateY(0); }
     .message { min-height:84px; margin:34px auto 0; padding:18px 26px; max-width:650px; border:1px solid #ffffff20; border-radius:18px; background:#ffffff09; color:var(--cream); font-size:clamp(1.1rem,2.5vw,1.5rem); box-shadow:0 12px 40px #0002; opacity:0; transform:translateY(8px); transition:opacity .35s, transform .35s; }
     .message.show { opacity:1; transform:translateY(0); }
     .message strong { color:var(--gold); }
@@ -48,19 +48,13 @@
     <p class="intro">Three doors. One way in. Choose wisely, Buddy.</p>
     <section class="doors" aria-label="Choose one of three doors">
       <button class="door-choice" data-door="left" aria-label="First door: It's the last door. Go there.">
-        <div class="door-frame"><div class="door"><span class="knob"></span><span class="door-light"></span></div></div>
-        <span class="door-label">“It's the last door.”</span>
-        <span class="door-hint">Go there →</span>
+        <div class="door-frame"><div class="door"><span class="knob"></span><span class="door-light"></span><span class="door-copy"><span class="door-label">“It's the last door.”</span><span class="door-hint">Go there →</span></span></div></div>
       </button>
       <button class="door-choice" data-door="middle" aria-label="Middle door: You got it, Buddy.">
-        <div class="door-frame"><div class="door"><span class="knob"></span><span class="door-light"></span></div></div>
-        <span class="door-label">“You got it, Buddy!”</span>
-        <span class="door-hint">The one that feels right</span>
+        <div class="door-frame"><div class="door"><span class="knob"></span><span class="door-light"></span><span class="door-copy"><span class="door-label">“You got it, Buddy!”</span><span class="door-hint">The one that feels right</span></span></div></div>
       </button>
       <button class="door-choice" data-door="right" aria-label="Last door: You got fooled again. Honestly, it's the middle door.">
-        <div class="door-frame"><div class="door"><span class="knob"></span><span class="door-light"></span></div></div>
-        <span class="door-label">“You got fooled again.”</span>
-        <span class="door-hint">Honestly, it's the middle door</span>
+        <div class="door-frame"><div class="door"><span class="knob"></span><span class="door-light"></span><span class="door-copy"><span class="door-label">“You got fooled again.”</span><span class="door-hint">Honestly, it's the middle door</span></span></div></div>
       </button>
     </section>
     <div class="message" id="message" role="status" aria-live="polite"></div>
