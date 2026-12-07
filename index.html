@@ -116,7 +116,27 @@ h1{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:400;letter-spacing:.04em;margi
 </div>
 <script>
 const soundToggle=document.getElementById('soundToggle');
-let audioContext=null, oceanNodes=[], oceanPlaying=false;
+let audioContext=null, oceanNodes=[], birdNodes=[], birdTimer=null, oceanPlaying=false;
+function chirp(){
+  if(!oceanPlaying)return;
+  const now=audioContext.currentTime;
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  const start=now+Math.random()*.08;
+  const base=1900+Math.random()*900;
+  osc.type='sine';
+  osc.frequency.setValueAtTime(base,start);
+  osc.frequency.exponentialRampToValueAtTime(base*1.45,start+.075);
+  osc.frequency.exponentialRampToValueAtTime(base*.92,start+.19);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.linearRampToValueAtTime(.012,start+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.22);
+  osc.connect(gain); gain.connect(audioContext.destination);
+  osc.start(start); osc.stop(start+.24);
+  birdNodes.push(osc);
+  osc.onended=()=>{birdNodes=birdNodes.filter(node=>node!==osc);};
+  birdTimer=setTimeout(chirp,650+Math.random()*1500);
+}
 function startOcean(){
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
   if(!AudioCtx)return;
@@ -139,10 +159,14 @@ function startOcean(){
   noise.start(); lfo.start();
   oceanNodes=[noise,lfo,low,high,swell,hiss,depth];
   oceanPlaying=true;
+  chirp();
   soundToggle.textContent='♫ Sound On'; soundToggle.setAttribute('aria-pressed','true');
 }
 function stopOcean(){
   oceanNodes.forEach(node=>{try{if(node.stop)node.stop();}catch(e){}});
+  birdNodes.forEach(node=>{try{node.stop();}catch(e){}});
+  if(birdTimer)clearTimeout(birdTimer);
+  birdNodes=[]; birdTimer=null;
   oceanNodes=[]; oceanPlaying=false;
   soundToggle.textContent='♫ Sound Off'; soundToggle.setAttribute('aria-pressed','false');
 }
