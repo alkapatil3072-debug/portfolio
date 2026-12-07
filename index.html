@@ -13,7 +13,7 @@ body.intro-active main,body.intro-active .sky-scene,body.intro-active .sea-scene
 @keyframes intro-disappear{0%,78%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 .whale-art{width:min(68vw,570px);height:auto;overflow:visible;animation:whale-leap 2.65s cubic-bezier(.2,.65,.35,1) both}
 @keyframes whale-leap{0%{transform:translateY(65vh) rotate(9deg) scale(.68)}28%{transform:translateY(-7vh) rotate(-5deg) scale(1)}53%{transform:translateY(-15vh) rotate(2deg) scale(1.04)}78%{transform:translateY(4vh) rotate(-4deg) scale(.98)}100%{transform:translateY(70vh) rotate(8deg) scale(.7)}}
-.splash-drop{position:absolute;width:13px;height:24px;border-radius:90% 10% 90% 10%;background:#168bff;opacity:0;animation:splash-fly 1.35s ease-out 1.05s both}
+.splash-drop{position:absolute;width:13px;height:24px;border-radius:90% 10% 90% 10%;background:#fff;opacity:0;animation:splash-fly 1.35s ease-out 1.05s both}
 .splash-drop:nth-child(2){left:12%;top:48%;--dx:25vw;--dy:-30vh}
 .splash-drop:nth-child(3){left:27%;top:68%;--dx:-18vw;--dy:-43vh;animation-delay:.95s}
 .splash-drop:nth-child(4){left:49%;top:76%;--dx:4vw;--dy:-55vh;animation-delay:1s}
@@ -24,7 +24,7 @@ body.intro-active main,body.intro-active .sky-scene,body.intro-active .sea-scene
 .splash-drop:nth-child(9){left:38%;top:20%;--dx:-20vw;--dy:35vh;animation-delay:1.08s}
 .splash-drop:nth-child(10){left:62%;top:18%;--dx:23vw;--dy:36vh;animation-delay:1.13s}
 @keyframes splash-fly{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(160deg)}}
-.splash-ring{position:absolute;width:22vw;height:7vw;min-width:180px;min-height:55px;border:5px solid #168bff;border-top-color:transparent;border-left-color:#75c7ff;border-radius:50%;bottom:22%;opacity:0;transform:scale(.3);animation:ring-burst 1s ease-out .95s both}
+.splash-ring{position:absolute;width:22vw;height:7vw;min-width:180px;min-height:55px;border:5px solid #fff;border-top-color:transparent;border-left-color:#fff;border-radius:50%;bottom:22%;opacity:0;transform:scale(.3);animation:ring-burst 1s ease-out .95s both}
 @keyframes ring-burst{0%{opacity:0;transform:scale(.25)}25%{opacity:1}100%{opacity:0;transform:scale(5)}}
 @media(prefers-reduced-motion:reduce){body.intro-active main,body.intro-active .sky-scene,body.intro-active .sea-scene{opacity:1;animation:none}.whale-intro{display:none}}
 :root{color-scheme:dark;--white:#f5f5f5;--muted:#aaa}
@@ -75,20 +75,19 @@ h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:400;letter-spacing:-.09em;margin
 <div class="splash-ring"></div>
 <span class="splash-drop"></span><span class="splash-drop"></span><span class="splash-drop"></span><span class="splash-drop"></span><span class="splash-drop"></span><span class="splash-drop"></span><span class="splash-drop"></span><span class="splash-drop"></span><span class="splash-drop"></span>
 <svg class="whale-art" viewBox="0 0 640 360" role="presentation">
-<defs><linearGradient id="whaleBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63c7ff"/><stop offset=".48" stop-color="#168bff"/><stop offset="1" stop-color="#0753b8"/></linearGradient></defs>
-<g fill="none" stroke="#b8e7ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-<path d="M270 110Q240 52 202 38Q220 93 250 131"/>
-<path d="M360 102Q385 43 430 25Q413 90 385 129"/>
-<path d="M300 94Q284 45 300 13Q324 51 319 95"/>
+<g fill="#fff" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M270 110Q240 52 202 38Q220 93 250 131Z"/>
+<path d="M360 102Q385 43 430 25Q413 90 385 129Z"/>
+<path d="M300 94Q284 45 300 13Q324 51 319 95Z"/>
 </g>
-<path d="M103 204Q127 108 273 93Q405 80 493 153Q535 188 575 166Q555 221 507 229Q480 286 387 299Q255 322 158 276Q104 252 103 204Z" fill="url(#whaleBlue)" stroke="#b8e7ff" stroke-width="7"/>
-<path d="M504 191Q564 116 612 137Q587 180 575 206Q613 225 620 262Q561 248 510 224Z" fill="#168bff" stroke="#b8e7ff" stroke-width="7" stroke-linejoin="round"/>
-<path d="M295 274Q324 239 357 255Q343 291 310 300Z" fill="#0870dc" stroke="#b8e7ff" stroke-width="6"/>
-<path d="M130 216Q212 243 296 233Q400 219 488 187Q452 270 361 289Q236 314 158 267Z" fill="#d9f3ff" opacity=".92"/>
-<path d="M147 212Q238 237 330 218Q414 201 485 174" fill="none" stroke="#fff" stroke-width="7" opacity=".7"/>
-<circle cx="174" cy="190" r="9" fill="#001b36"/>
+<path d="M103 204Q127 108 273 93Q405 80 493 153Q535 188 575 166Q555 221 507 229Q480 286 387 299Q255 322 158 276Q104 252 103 204Z" fill="#fff" stroke="#fff" stroke-width="7"/>
+<path d="M504 191Q564 116 612 137Q587 180 575 206Q613 225 620 262Q561 248 510 224Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M295 274Q324 239 357 255Q343 291 310 300Z" fill="#fff" stroke="#fff" stroke-width="6"/>
+<path d="M130 216Q212 243 296 233Q400 219 488 187Q452 270 361 289Q236 314 158 267Z" fill="#000" stroke="#000" stroke-width="3"/>
+<path d="M147 212Q238 237 330 218Q414 201 485 174" fill="none" stroke="#000" stroke-width="7" opacity=".85"/>
+<circle cx="174" cy="190" r="9" fill="#000"/>
 <circle cx="177" cy="187" r="3" fill="#fff"/>
-<path d="M103 202Q80 186 69 166" fill="none" stroke="#b8e7ff" stroke-width="7" stroke-linecap="round"/>
+<path d="M103 202Q80 186 69 166" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
 </svg>
 </div>
 <div class="sky-scene" aria-hidden="true">
