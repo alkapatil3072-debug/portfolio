@@ -172,6 +172,11 @@ function stopOcean(){
 }
 soundToggle.textContent='♫';
 soundToggle.addEventListener('click',()=>{if(oceanPlaying)stopOcean();else startOcean();});
+// Try to start ambience as soon as the page opens. Browsers may require a user
+// gesture before audio can be heard; resume it on the visitor's first interaction.
+document.addEventListener('pointerdown',()=>{if(oceanPlaying&&audioContext&&audioContext.state==='suspended')audioContext.resume();},{once:true});
+document.addEventListener('keydown',()=>{if(oceanPlaying&&audioContext&&audioContext.state==='suspended')audioContext.resume();},{once:true});
+startOcean();
 const choices=document.querySelectorAll('.door-choice');
 const reset=document.getElementById('reset');
 choices.forEach(choice=>{
