@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131f">
+  <title>Welcome — Choose a Door</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10131f; --gold:#f6c76b; --cream:#fff4dc; --muted:#b9bfd0; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; overflow-x:hidden; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; color:var(--cream); background: radial-gradient(ellipse at 50% 5%, #303754 0%, #171d30 42%, var(--bg) 78%); }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.18; background-image:radial-gradient(#fff 0.7px, transparent .7px); background-size:29px 29px; mask-image:linear-gradient(to bottom,black,transparent 85%); }
+    main { position:relative; width:min(1100px, calc(100% - 36px)); margin:auto; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:64px 0 42px; text-align:center; }
+    .eyebrow { color:var(--gold); letter-spacing:.28em; text-transform:uppercase; font-size:.72rem; font-weight:800; }
+    h1 { margin:12px 0 8px; font-size:clamp(3.4rem, 10vw, 7.8rem); line-height:.94; letter-spacing:-.075em; text-shadow:0 8px 35px #0008; }
+    .intro { color:var(--muted); font-size:clamp(1rem, 2vw, 1.18rem); margin:18px 0 44px; }
+    .doors { width:100%; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(14px,3vw,32px); align-items:end; }
+    .door-choice { appearance:none; border:0; background:transparent; color:inherit; padding:0; cursor:pointer; text-align:center; min-width:0; }
+    .door-frame { position:relative; width:min(100%, 245px); aspect-ratio: .66; margin:0 auto 17px; padding:10px; border:2px solid #b88d4d; border-bottom:0; border-radius:120px 120px 0 0; background:linear-gradient(90deg,#4b3529,#a77a43 12%,#35271f 22%,#704d30 50%,#34251e 78%,#a77a43 90%,#493326); box-shadow:0 0 0 5px #211b20, 0 18px 38px #0008, inset 0 0 20px #0009; perspective:900px; }
+    .door { position:relative; width:100%; height:100%; overflow:hidden; transform-origin:left center; border:2px solid #d3a665; background:repeating-linear-gradient(90deg, transparent 0 7px, #ffffff09 8px 9px), linear-gradient(110deg,#714b30,#bd8b50 45%,#684329); box-shadow:inset 0 0 22px #2b170e, inset 8px 0 8px #f6d49a33; transition:transform .85s cubic-bezier(.2,.75,.2,1), filter .5s; }
+    .door::before { content:""; position:absolute; inset:8% 9%; border:3px solid #e0b777; box-shadow:inset 0 0 0 3px #57371f, 0 0 0 2px #57371f; }
+    .door::after { content:""; position:absolute; inset:52% 9% 8%; border:3px solid #e0b777; box-shadow:inset 0 0 0 3px #57371f, 0 0 0 2px #57371f; }
+    .knob { position:absolute; z-index:2; right:12%; top:51%; width:12px; height:12px; border-radius:50%; background:radial-gradient(circle at 30% 30%,#fff1b7,#d49a39 50%,#68401a); box-shadow:0 2px 5px #1a0d05; }
+    .door-light { position:absolute; inset:0; opacity:0; background:linear-gradient(90deg,#fff6c9aa,#f7b84d00 70%); transition:opacity .6s; pointer-events:none; }
+    .door-choice:hover .door-frame { filter:brightness(1.13); }
+    .door-choice:hover .door { transform:rotateY(-9deg); }
+    .door-choice:focus-visible { outline:3px solid var(--gold); outline-offset:8px; border-radius:12px; }
+    .door-choice.open .door { transform:rotateY(-75deg); filter:brightness(1.25); }
+    .door-choice.open .door-light { opacity:1; }
+    .door-label { display:block; font-size:clamp(.9rem,1.8vw,1.05rem); font-weight:750; color:#fff0d1; line-height:1.4; }
+    .door-hint { display:block; color:#aeb6cb; font-size:.82rem; margin-top:5px; }
+    .message { min-height:84px; margin:34px auto 0; padding:18px 26px; max-width:650px; border:1px solid #ffffff20; border-radius:18px; background:#ffffff09; color:var(--cream); font-size:clamp(1.1rem,2.5vw,1.5rem); box-shadow:0 12px 40px #0002; opacity:0; transform:translateY(8px); transition:opacity .35s, transform .35s; }
+    .message.show { opacity:1; transform:translateY(0); }
+    .message strong { color:var(--gold); }
+    .reset { margin-top:16px; border:1px solid #ffffff35; background:transparent; color:var(--muted); border-radius:999px; padding:9px 16px; cursor:pointer; display:none; }
+    .reset:hover { color:white; border-color:var(--gold); }
+    footer { margin-top:40px; color:#737d96; font-size:.76rem; letter-spacing:.08em; }
+    @media (max-width:650px) { main { padding-top:56px; justify-content:flex-start; } .doors { gap:9px; } .door-frame { padding:6px; } .door-label { font-size:.78rem; } .door-hint { font-size:.68rem; } .intro { margin-bottom:34px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">A tiny test of curiosity</div>
+    <h1>Welcome<span style="color:var(--gold)">.</span></h1>
+    <p class="intro">Three doors. One way in. Choose wisely, Buddy.</p>
+    <section class="doors" aria-label="Choose one of three doors">
+      <button class="door-choice" data-door="left" aria-label="First door: It's the last door. Go there.">
+        <div class="door-frame"><div class="door"><span class="knob"></span><span class="door-light"></span></div></div>
+        <span class="door-label">“It's the last door.”</span>
+        <span class="door-hint">Go there →</span>
+      </button>
+      <button class="door-choice" data-door="middle" aria-label="Middle door: You got it, Buddy.">
+        <div class="door-frame"><div class="door"><span class="knob"></span><span class="door-light"></span></div></div>
+        <span class="door-label">“You got it, Buddy!”</span>
+        <span class="door-hint">The one that feels right</span>
+      </button>
+      <button class="door-choice" data-door="right" aria-label="Last door: You got fooled again. Honestly, it's the middle door.">
+        <div class="door-frame"><div class="door"><span class="knob"></span><span class="door-light"></span></div></div>
+        <span class="door-label">“You got fooled again.”</span>
+        <span class="door-hint">Honestly, it's the middle door</span>
+      </button>
+    </section>
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+    <button class="reset" id="reset" type="button">Choose again ↺</button>
+    <footer>TRUST YOUR INSTINCTS · OR DON'T</footer>
+  </main>
+  <script>
+    const choices = document.querySelectorAll('.door-choice');
+    const message = document.getElementById('message');
+    const reset = document.getElementById('reset');
+    const replies = {
+      left: 'Nice try! The first door says the last door… but should you really trust it? 😏',
+      middle: 'You got it, <strong>Buddy!</strong> 🎉 Welcome in. You found the right door.',
+      right: 'You got fooled again! 😂 Honestly, it was the <strong>middle door</strong> all along.'
+    };
+    choices.forEach(choice => choice.addEventListener('click', () => {
+      choices.forEach(item => { item.classList.remove('open'); item.disabled = false; });
+      choice.classList.add('open');
+      message.classList.remove('show');
+      window.setTimeout(() => {
+        message.innerHTML = replies[choice.dataset.door];
+        message.classList.add('show');
+        reset.style.display = 'inline-block';
+      }, 260);
+    }));
+    reset.addEventListener('click', () => {
+      choices.forEach(item => { item.classList.remove('open'); item.disabled = false; });
+      message.classList.remove('show');
+      reset.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
